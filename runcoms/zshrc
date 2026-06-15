@@ -5,9 +5,17 @@
 #   Sorin Ionescu <sorin.ionescu@gmail.com>
 #
 
+DEFAULT_USER='m.parry'
+DISABLE_AUTO_TITLE='true'
+
 # Source Prezto.
 if [[ -s "${ZDOTDIR:-$HOME}/.zprezto/init.zsh" ]]; then
   source "${ZDOTDIR:-$HOME}/.zprezto/init.zsh"
 fi
 
 # Customize to your needs...
+
+# Local configuration (outside source control).
+if [[ -s "${ZDOTDIR:-$HOME}/.zshrc_local" ]]; then
+  source "${ZDOTDIR:-$HOME}/.zshrc_local"
+fi

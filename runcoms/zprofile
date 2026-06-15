@@ -60,14 +60,22 @@ path=(
 #
 
 # Set the default Less options.
-# Mouse-wheel scrolling has been disabled by -X (disable screen clearing).
-# Remove -X to enable it.
+# Mouse-wheel scrolling is enabled via --mouse (requires less v569+); -X is
+# dropped because it disables the alternate screen and breaks mouse scrolling.
 if [[ -z "$LESS" ]]; then
-  export LESS='-g -i -M -R -S -w -X -z-4'
+  export LESS='-F -g -i --mouse -M -R -S -w --wheel-lines=4 -z-4'
 fi
 
 # Set the Less input preprocessor.
 # Try both `lesspipe` and `lesspipe.sh` as either might exist on a system.
 if [[ -z "$LESSOPEN" ]] && (( $#commands[(i)lesspipe(|.sh)] )); then
   export LESSOPEN="| /usr/bin/env $commands[(i)lesspipe(|.sh)] %s 2>&-"
+fi
+
+#
+# Local configuration (outside source control)
+#
+
+if [[ -s "${ZDOTDIR:-$HOME}/.zprofile_local" ]]; then
+  source "${ZDOTDIR:-$HOME}/.zprofile_local"
 fi
