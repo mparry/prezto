@@ -10,16 +10,6 @@ if [[ -s "${ZDOTDIR:-$HOME}/.zprezto/init.zsh" ]]; then
   source "${ZDOTDIR:-$HOME}/.zprezto/init.zsh"
 fi
 
-# fzf-tab — set after Prezto loads so this overrides the completion module's
-# `menu select` (same :completion:*:*:*:*:* context, so a later definition wins).
-zstyle ':completion:*' menu no
-zstyle ':completion:*:*:*:*:*' menu no
-zstyle ':fzf-tab:*' switch-group '<' '>'
-# Previews call binaries directly (aliases/functions aren't loaded in the
-# preview subprocess). colorls strips colour off a TTY, so force --color=always.
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'colorls --color=always -A --group-directories-first "$realpath"'
-zstyle ':fzf-tab:complete:*:*' fzf-preview 'if [[ -d $realpath ]]; then colorls --color=always -A --group-directories-first "$realpath"; elif [[ -f $realpath ]]; then bat --color=always --style=numbers "$realpath" 2>/dev/null; fi'
-
 # Local configuration (outside source control).
 if [[ -s "${ZDOTDIR:-$HOME}/.zshrc_local" ]]; then
   source "${ZDOTDIR:-$HOME}/.zshrc_local"
