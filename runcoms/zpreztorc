@@ -262,3 +262,6 @@ zstyle ':prezto:module:syntax-highlighting' pattern \
 # before deleting or overwriting files. Set to 'no' to disable this safer
 # behavior.
 # zstyle ':prezto:module:utility' safe-ops 'yes'
+
+# Claude Code runs non-interactive commands that must not block on prompts.
+[[ -n $CLAUDECODE ]] && zstyle ':prezto:module:utility' safe-ops 'no'
